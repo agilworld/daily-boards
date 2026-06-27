@@ -82,7 +82,7 @@ class MVPDataSource implements DataSource {
       // Store articles in Dexie
       const newArticles: Article[] = [];
       for (const parsed of parsedArticles) {
-        const articleId = feedParser.generateArticleId(feedId, parsed.link);
+        const articleId = await feedParser.generateArticleId(feedId, parsed.link);
 
         // Check if article already exists (dedupe by link)
         const existing = await db.articles
@@ -100,7 +100,7 @@ class MVPDataSource implements DataSource {
             summary: parsed.summary,
             content: parsed.content,
             image: parsed.image,
-            publishedAt: parsed.publishedAt,
+            publishedAt: parsed.publishedAt || Date.now(),
             fetchedAt: Date.now(),
             read: false,
             favorite: false,
